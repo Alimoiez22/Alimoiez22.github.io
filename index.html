@@ -1,0 +1,271 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Moiez, Data Engineer</title>
+<meta name="description" content="Ali Moiez builds batch and streaming data pipelines on Google Cloud Platform and Microsoft Fabric. Projects, experience and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+--paper: #F7F9FA;
+--ink: #16242E;
+--muted: #5C6B75;
+--line: #DCE3E7;
+--sea: #0B6E8A;
+--baseline: #A9B6BD;
+--display: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+--body: "Public Sans", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--paper: #0F1A21;
+--ink: #E8EEF1;
+--muted: #9AAAB4;
+--line: #24343E;
+--sea: #5BB8D4;
+--baseline: #4A5C67;
+}
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+margin: 0;
+background: var(--paper);
+color: var(--ink);
+font-family: var(--body);
+font-size: 17px;
+line-height: 1.6;
+-webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration-color: var(--sea); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { color: var(--sea); }
+a:focus-visible { outline: 2px solid var(--sea); outline-offset: 4px; border-radius: 2px; }
+p { margin: 0 0 1em; max-width: 62ch; }
+h1, h2, h3 { font-family: var(--display); margin: 0; }
+.page { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+/* Top bar */
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 28px 0; }
+.top-name { font-family: var(--display); font-weight: 600; font-size: 18px; text-decoration: none; }
+.top-links { display: flex; gap: 26px; flex-wrap: wrap; font-size: 15px; }
+.top-links a { text-decoration: none; color: var(--muted); }
+.top-links a:hover { color: var(--sea); }
+/* Opening */
+.opening { padding: 72px 0 96px; }
+.opening h1 {
+font-size: clamp(38px, 6.4vw, 76px);
+line-height: 1.04;
+letter-spacing: -0.025em;
+font-weight: 600;
+max-width: 15ch;
+}
+.opening-text { margin-top: 28px; font-size: 19px; color: var(--muted); max-width: 54ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.button {
+display: inline-block; padding: 12px 20px; border-radius: 6px;
+border: 1.5px solid var(--ink); text-decoration: none; font-weight: 500; font-size: 16px;
+}
+.button:hover { border-color: var(--sea); }
+.button-solid { background: var(--ink); color: var(--paper); }
+.button-solid:hover { background: var(--sea); color: var(--paper); }
+/* Benchmark figure */
+.benchmark { margin: 72px 0 0; padding: 0; }
+.benchmark-row { margin-bottom: 22px; }
+.benchmark-label { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; font-size: 15px; }
+.benchmark-value { font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1; }
+.track { height: 14px; }
+.bar { height: 100%; border-radius: 2px; transform-origin: left center; animation: grow 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.bar-small { width: 1.96%; min-width: 6px; background: var(--baseline); }
+.bar-large { width: 100%; background: var(--sea); animation-delay: .35s; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.benchmark figcaption { font-size: 14px; color: var(--muted); max-width: 70ch; }
+/* Sections */
+.block { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 64px 0; border-top: 1px solid var(--line); }
+.block h2 { font-size: 17px; font-weight: 600; color: var(--muted); }
+.project { padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
+.project:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.project h3 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 600; margin-bottom: 12px; }
+.project h3 a { text-decoration: none; }
+.project ul { margin: 0 0 16px; padding-left: 20px; max-width: 62ch; }
+.project li { margin-bottom: 6px; }
+.stack { font-size: 15px; color: var(--muted); margin: 0; }
+.role { display: grid; grid-template-columns: 170px 1fr; gap: 24px; margin-bottom: 36px; }
+.role:last-child { margin-bottom: 0; }
+.role-dates { font-size: 15px; color: var(--muted); padding-top: 4px; }
+.role h3 { font-size: 21px; font-weight: 600; }
+.role-place { color: var(--muted); margin-bottom: 10px; }
+.skills { margin: 0; }
+.skills div { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.skills div:first-child { padding-top: 0; }
+.skills div:last-child { border-bottom: 0; }
+.skills dt { font-weight: 600; }
+.skills dd { margin: 0; color: var(--muted); }
+.plain-list { list-style: none; margin: 0; padding: 0; }
+.plain-list li { margin-bottom: 8px; }
+.contact-mail {
+font-family: var(--display); font-weight: 600; letter-spacing: -0.015em;
+font-size: clamp(22px, 3.6vw, 40px); line-height: 1.2; overflow-wrap: anywhere;
+}
+.contact-links { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 22px; }
+.end { padding: 28px 0 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) {
+body { font-size: 16px; }
+.opening { padding: 40px 0 64px; }
+.block { grid-template-columns: 1fr; gap: 20px; padding: 48px 0; }
+.role, .skills div { grid-template-columns: 1fr; gap: 4px; }
+.top-links { gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+.bar { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<a class="top-name" href="#top">Ali Moiez</a>
+<nav class="top-links" aria-label="Sections">
+<a href="#projects">Projects</a>
+<a href="#experience">Experience</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+<main id="top">
+<section class="opening">
+<h1>I build data pipelines and test that they are right.</h1>
+<p class="opening-text">I'm a Computer Science (Artificial Intelligence) graduate and Data Engineer Intern at NETSOL Technologies in Lahore. I work with batch and streaming pipelines on Google Cloud Platform and Microsoft Fabric.</p>
+<div class="actions">
+<a class="button button-solid" href="mailto:alimoiezasalamrajputt@gmail.com">Email me</a>
+<a class="button" href="https://github.com/Alimoiez22">View GitHub</a>
+<a class="button" href="Ali_Moiez_CV.pdf">Download CV</a>
+</div>
+<figure class="benchmark">
+<div class="benchmark-row">
+<div class="benchmark-label">
+<span>Spatial index alone</span>
+<span class="benchmark-value">2x</span>
+</div>
+<div class="track"><div class="bar bar-small"></div></div>
+</div>
+<div class="benchmark-row">
+<div class="benchmark-label">
+<span>Rows stored in location order</span>
+<span class="benchmark-value">102x</span>
+</div>
+<div class="track"><div class="bar bar-large"></div></div>
+</div>
+<figcaption>Speed-up for a small-area query in my warehouse of 15.8 million ship-tracking messages. Bars are drawn to scale. <a href="https://github.com/Alimoiez22/ais-mobility-warehouse">Read the benchmark</a></figcaption>
+</figure>
+</section>
+<section class="block" id="projects">
+<h2>Projects</h2>
+<div>
+<article class="project">
+<h3><a href="https://github.com/Alimoiez22/sentinel-aq">Sentinel-AQ</a></h3>
+<p>An incremental air-quality pipeline that can recover from failures and prove the recovered data is correct.</p>
+<ul>
+<li>Runs on real OpenAQ PM2.5 data from Lahore.</li>
+<li>Checks every recovery against a golden rebuild.</li>
+<li>Tested with a catalogue of 15 faults and a deterministic policy engine.</li>
+</ul>
+<p class="stack">Python, PostgreSQL, PostGIS</p>
+</article>
+<article class="project">
+<h3><a href="https://github.com/Alimoiez22/ais-mobility-warehouse">AIS Mobility Data Warehouse</a></h3>
+<p>A data warehouse built from 15.8 million Danish Maritime Authority ship-tracking messages that reruns end to end with one command.</p>
+<ul>
+<li>Data-quality rules found that 38% of raw messages were exact duplicates and removed 42% of records.</li>
+<li>Star schema with two fact tables, positions and trips.</li>
+<li>Eight analytical questions answered with SQL ROLLUP, CUBE and spatial queries.</li>
+</ul>
+<p class="stack">PostgreSQL, PostGIS, MobilityDB, Docker</p>
+</article>
+<article class="project">
+<h3><a href="https://github.com/Alimoiez22/retail-forecasting-inventory-health">Retail Sales Forecasting and Inventory Health</a></h3>
+<p>My final-year project at Islamia University of Bahawalpur: forecasting retail sales and reporting on inventory health.</p>
+<ul>
+<li>ETL pipeline feeding an XGBoost forecasting model tracked in MLflow.</li>
+<li>Results served through a FastAPI dashboard and Power BI-ready tables.</li>
+</ul>
+<p class="stack">Python, XGBoost, MLflow, FastAPI, Power BI</p>
+</article>
+<article class="project">
+<h3>RoomSentinel</h3>
+<p>A hotel platform that flags likely booking cancellations and advises on overbooking, built by a team of four at NETSOL.</p>
+<ul>
+<li>I owned the business requirements and KPI definitions.</li>
+<li>I built the Power BI semantic model, DAX measures and a 3-page dashboard, and led validation and documentation.</li>
+<li>The team's pipeline used PySpark, Delta Lake and a logistic regression model tracked in MLflow.</li>
+</ul>
+<p class="stack">Microsoft Fabric, Power BI, scikit-learn</p>
+</article>
+</div>
+</section>
+<section class="block" id="experience">
+<h2>Experience</h2>
+<div>
+<div class="role">
+<div class="role-dates">Sep 2026 to present</div>
+<div>
+<h3>Data Engineer Intern</h3>
+<div class="role-place">NETSOL Technologies, Lahore</div>
+<p>Selected for Cohort 2 of a fully funded 3-month cloud data engineering program. I build batch and streaming pipelines with Pub/Sub, Dataflow and BigQuery, orchestrate ingestion with Microsoft Fabric Data Factory, and transform data with PySpark into Delta Lake on OneLake.</p>
+</div>
+</div>
+<div class="role">
+<div class="role-dates">Jun 2025 to Aug 2025</div>
+<div>
+<h3>Business Analyst Intern</h3>
+<div class="role-place">Kangaroo Ventures, remote</div>
+<p>Built 4 Power BI dashboards that reduced reporting time by 30%. Defined KPIs with stakeholders that informed 3 strategic decisions, working from more than 50,000 rows of cross-departmental data in SQL and Excel.</p>
+</div>
+</div>
+<div class="role">
+<div class="role-dates">Sep 2022 to Jun 2026</div>
+<div>
+<h3>BSc Computer Science (Artificial Intelligence)</h3>
+<div class="role-place">Islamia University of Bahawalpur</div>
+</div>
+</div>
+</div>
+</section>
+<section class="block" id="skills">
+<h2>Skills</h2>
+<dl class="skills">
+<div><dt>Data engineering</dt><dd>ETL/ELT, batch and streaming pipelines, data warehousing, star-schema modeling, PySpark, Delta Lake</dd></div>
+<div><dt>Cloud</dt><dd>Google Cloud Platform (BigQuery, Dataflow, Pub/Sub), Microsoft Fabric (OneLake, Data Factory)</dd></div>
+<div><dt>Code and databases</dt><dd>Python (pandas, NumPy), SQL, T-SQL, PostgreSQL, PostGIS, MobilityDB, DuckDB</dd></div>
+<div><dt>Machine learning</dt><dd>scikit-learn, XGBoost, MLflow</dd></div>
+<div><dt>Analytics</dt><dd>Power BI (DAX, Power Query), Tableau, Looker Studio, Excel</dd></div>
+<div><dt>Tools</dt><dd>Docker, Git, GitHub, FastAPI, Linear, Jupyter</dd></div>
+</dl>
+</section>
+<section class="block" id="certifications">
+<h2>Certifications</h2>
+<ul class="plain-list">
+<li>Google Business Intelligence Professional Certificate, Google/Coursera</li>
+<li>Business Analysis Foundations, IIBA</li>
+<li>Generative AI for Business Analysts, PMI</li>
+</ul>
+</section>
+<section class="block" id="contact">
+<h2>Contact</h2>
+<div>
+<a class="contact-mail" href="mailto:alimoiezasalamrajputt@gmail.com">alimoiezasalamrajputt@gmail.com</a>
+<div class="contact-links">
+<a href="https://github.com/Alimoiez22">GitHub</a>
+<a href="https://www.linkedin.com/in/ali-moiez-/">LinkedIn</a>
+<a href="Ali_Moiez_CV.pdf">CV (PDF)</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="end">Ali Moiez, Lahore, Pakistan</footer>
+</div>
+</body>
+</html>
