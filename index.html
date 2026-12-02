@@ -186,6 +186,26 @@ html { scroll-behavior: auto; }
 <p class="stack">PostgreSQL, PostGIS, MobilityDB, Docker</p>
 </article>
 <article class="project">
+<h3><a href="https://github.com/Alimoiez22/lahore-pm25-mlops">Lahore PM2.5 Forecasting with MLOps</a></h3>
+<p>Hourly and next-day PM2.5 forecasts for Lahore built on Sentinel-AQ's verified data, always scored next to simple baselines.</p>
+<ul>
+<li>LightGBM beat persistence at 6, 12, 24 and 72 hours on a held-out year, and did not at 1 hour, 48 hours or next-day.</li>
+<li>Forecast weather that was truly available at issue time did not help; observed weather is shown only as an upper bound.</li>
+<li>Leakage tests, an MLflow registry with manual promotion, a FastAPI service and drift monitoring, with 92 automated tests.</li>
+</ul>
+<p class="stack">Python, LightGBM, MLflow, FastAPI, DuckDB</p>
+</article>
+<article class="project">
+<h3><a href="https://github.com/Alimoiez22/ais-vessel-type-classification">Vessel-Type Classification from AIS Movement</a></h3>
+<p>Predicting what kind of ship a vessel is from how it moves, on three days of Danish ship-tracking data.</p>
+<ul>
+<li>Macro-F1 of 0.62 on new vessels the same day and 0.45 to 0.47 on new vessels on other days, against 0.18 for a speed rule.</li>
+<li>Splitting track segments at random instead of by vessel inflated the score by 0.16.</li>
+<li>Calibration, grouped permutation importance and bootstrap intervals resampled by vessel, with 66 automated tests.</li>
+</ul>
+<p class="stack">Python, scikit-learn, DuckDB</p>
+</article>
+<article class="project">
 <h3>Retail Sales Forecasting and Inventory Health</h3>
 <p>My final-year project at Islamia University of Bahawalpur: forecasting retail sales and reporting on inventory health.</p>
 <ul>
