@@ -186,6 +186,17 @@ html { scroll-behavior: auto; }
 <p class="stack">PostgreSQL, PostGIS, MobilityDB, Docker</p>
 </article>
 <article class="project">
+<h3><a href="https://github.com/Alimoiez22/ais-streaming-lakehouse">AIS Streaming Lakehouse</a></h3>
+<p>Apache Flink and Spark Structured Streaming run the same three workloads on a replayed, disordered stream of real ship positions, and every output row is checked against an exact DuckDB ground truth.</p>
+<ul>
+<li>72 runs on one laptop under equal CPU and memory limits; with no disorder both engines matched the truth, apart from 19 rows traced to a defect in my own ground truth that is documented in the repository.</li>
+<li>With heavy disorder and a 10-second watermark, 43% of Flink's and 64% of Spark's 5-minute windows were exactly right; Spark left out fewer late messages than Flink at the same watermark delay, at a replay speed of 20 times real time.</li>
+<li>Results became visible in committed Parquet after a median of about 3 seconds in Flink and 9 seconds in Spark; killing either engine mid-run produced no duplicated rows in six runs.</li>
+<li>A single-machine study with default settings, not a cluster benchmark; 52 unit tests and an end-to-end test of both engines in CI.</li>
+</ul>
+<p class="stack">Kafka, Flink SQL, PySpark Structured Streaming, DuckDB, Parquet, Docker</p>
+</article>
+<article class="project">
 <h3><a href="https://github.com/Alimoiez22/lahore-pm25-mlops">Lahore PM2.5 Forecasting with MLOps</a></h3>
 <p>Hourly and next-day PM2.5 forecasts for Lahore built on Sentinel-AQ's verified data, always scored next to simple baselines.</p>
 <ul>
@@ -257,7 +268,7 @@ html { scroll-behavior: auto; }
 <section class="block" id="skills">
 <h2>Skills</h2>
 <dl class="skills">
-<div><dt>Data engineering</dt><dd>ETL/ELT, batch and streaming pipelines, data warehousing, star-schema modeling, PySpark, Delta Lake</dd></div>
+<div><dt>Data engineering</dt><dd>ETL/ELT, batch and streaming pipelines, data warehousing, star-schema modeling, PySpark, Delta Lake, Kafka, Flink SQL</dd></div>
 <div><dt>Cloud</dt><dd>Google Cloud Platform (BigQuery, Dataflow, Pub/Sub), Microsoft Fabric (OneLake, Data Factory)</dd></div>
 <div><dt>Code and databases</dt><dd>Python (pandas, NumPy), SQL, T-SQL, PostgreSQL, PostGIS, MobilityDB, DuckDB</dd></div>
 <div><dt>Machine learning</dt><dd>scikit-learn, XGBoost, MLflow</dd></div>
