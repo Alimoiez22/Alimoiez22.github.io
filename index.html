@@ -217,13 +217,13 @@ html { scroll-behavior: auto; }
 <p class="stack">Python, scikit-learn, DuckDB</p>
 </article>
 <article class="project">
-<h3>Retail Sales Forecasting and Inventory Health</h3>
-<p>My final-year project at Islamia University of Bahawalpur: forecasting retail sales and reporting on inventory health.</p>
+<h3><a href="https://github.com/Alimoiez22/retail-forecasting-inventory-health">Retail Sales Forecasting and Inventory Health</a></h3>
+<p>My final-year project at Islamia University of Bahawalpur: forecasting Store &times; SKU retail sales and reporting on inventory health.</p>
 <ul>
-<li>ETL pipeline feeding an XGBoost forecasting model tracked in MLflow.</li>
-<li>Results served through a FastAPI dashboard and Power BI-ready tables.</li>
+<li>Schema-validated ETL exporting a Power BI Star Schema (<code>FactSales</code>, <code>FactInventory</code>, <code>FactForecast</code>, <code>DimStore</code>, <code>DimSKU</code>, <code>DimDate</code>).</li>
+<li>Chronological XGBoost forecasting tracked in MLflow (11.28% MAPE vs. 17.42% 28-day mean baseline), served via FastAPI, interactive dashboard, and Docker with 14 automated tests.</li>
 </ul>
-<p class="stack">Python, XGBoost, MLflow, FastAPI, Power BI. The code is not published yet.</p>
+<p class="stack">Python, XGBoost, MLflow, FastAPI, Docker, Power BI</p>
 </article>
 <article class="project">
 <h3>RoomSentinel</h3>
