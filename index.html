@@ -165,6 +165,16 @@ html { scroll-behavior: auto; }
 <h2>Projects</h2>
 <div>
 <article class="project">
+<h3><a href="https://github.com/Alimoiez22/lahore-smog-attribution">Lahore Smog Attribution</a></h3>
+<p>Do crop fires upwind explain Lahore's day-to-day winter PM2.5 once weather is accounted for? A pre-registered study on NASA satellite fires, ERA5 weather and verified PM2.5 from Sentinel-AQ.</p>
+<ul>
+<li>Over 644 winter days, adding upwind fire counts gave no significant forecast gain over weather-only models (leave-one-winter-out cross-validation, block-bootstrap intervals).</li>
+<li>Same-day link of +2.4 µg/m³ per 100 more upwind fires (95% CI 0.9 to 3.9); a downwind-fire placebo showed a weaker link, so part of it may be shared weather.</li>
+<li>A labelled post-hoc check found that four rainy days in November 2019 hide a possible lagged effect; reported as a lead, not a finding.</li>
+</ul>
+<p class="stack">Python, NASA FIRMS, Open-Meteo ERA5, LightGBM, statsmodels</p>
+</article>
+<article class="project">
 <h3><a href="https://github.com/Alimoiez22/sentinel-aq">Sentinel-AQ</a></h3>
 <p>An incremental air-quality pipeline that can recover from failures and prove the recovered data is correct.</p>
 <ul>
