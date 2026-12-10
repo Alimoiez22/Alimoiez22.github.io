@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIS Mobility Data Warehouse, Ali Moiez</title>
+<meta name="description" content="One day of ship tracking around Denmark, cleaned with logged rules, turned into trips and used to measure how storage and indexing affect query speed.">
+<meta property="og:title" content="AIS Mobility Data Warehouse, Ali Moiez">
+<meta property="og:description" content="One day of ship tracking around Denmark, cleaned with logged rules, turned into trips and used to measure how storage and indexing affect query speed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B6E8A'/%3E%3Cpath d='M7 24h4V14H7zm7 0h4V8h-4zm7 0h4V18h-4z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="top">
+<a class="top-name" href="../">Ali Moiez</a>
+<nav class="top-links" aria-label="Sections">
+<a href="../#projects">Projects</a>
+<a href="../#experience">Experience</a>
+<a href="../#education">Education</a>
+<a href="../#skills">Skills</a>
+<a href="../Ali_Moiez_Data_Engineer_CV.pdf">CV</a>
+<a href="../#contact">Contact</a>
+</nav>
+</header>
+<main id="main">
+<article class="case">
+<div class="case-head">
+<h1>15.8 million ship positions in one warehouse</h1>
+<p class="lead">One day of ship tracking around Denmark, cleaned with logged rules, turned into trips and used to measure how storage and indexing affect query speed.</p>
+<div class="result-line"><strong>99×</strong><p>faster than no index for a small-area query: 800 ms down to 8.1 ms. The index alone gave 12.6×; storing the rows in location order did the rest.</p></div>
+<div class="actions"><a class="button button-solid" href="https://github.com/Alimoiez22/ais-mobility-warehouse">View the repository</a></div>
+</div>
+<section class="block">
+<h2>Question</h2>
+<div>
+<p>How clean is raw ship-tracking data? And how much do spatial indexes and storage design change the time it takes to answer a question?</p>
+<!-- PLACEHOLDER FOR ALI: why ships. Write it here as a <p>. -->
+</div>
+</section>
+<section class="block">
+<h2>Data</h2>
+<div>
+<p>15,808,081 reports published by the Danish Maritime Authority for 26 October 2026, a 2.86 GB file. Six cleaning rules removed 42.1% of them. Exact duplicates alone made up 38.4% of the raw rows.</p><p>Contains data from the Danish Maritime Authority that is used in accordance with the conditions for the use of Danish public data.</p>
+</div>
+</section>
+<section class="block">
+<h2>Architecture</h2>
+<div>
+<ol class="flow"><li>Download and checksum</li><li>Load 15.8M rows</li><li>Six cleaning rules</li><li>Build ship trips</li><li>Star schema</li><li>Queries and benchmarks</li></ol>
+<p>The warehouse has two fact tables, 9.1 million positions and 4,488 trips, with four shared dimensions. It runs in PostgreSQL with PostGIS and MobilityDB inside Docker, and one command rebuilds everything.</p>
+<p class="stack">PostgreSQL, PostGIS, MobilityDB, Python, Docker</p>
+</div>
+</section>
+<section class="block">
+<h2>Result</h2>
+<div>
+<figure><img src="../assets/ais-benchmark.png" width="1275" height="690" alt="Benchmark chart comparing query times for spatial queries with no index and with different spatial indexes."><figcaption>Spatial query times by index type, measured on one laptop with a warm cache.</figcaption></figure>
+<p>The scattered table needed 38,131 pages to answer the query; the sorted copy needed 841. In a separate comparison, storing visits to 1 km grid cells took 36 MB against 1,851 MB for raw points. The grid matched the point answers on three queries with no zone border, but was about 25% off for distance sailed per zone.</p><p><a href="https://alimoiez22.github.io/ais-mobility-warehouse/">Open the live dashboard</a></p>
+</div>
+</section>
+<section class="block">
+<h2>What went wrong</h2>
+<div>
+<ul><li>PostgreSQL crashed mid-run. The cause was Docker's virtual disk sitting on a system drive that was 93% full; moving it to a second drive fixed it.</li><li>With the default 128 MB cache, the plain index was only 2.0× faster, not 12.6×. The repository keeps both runs.</li><li>Five of the 4,488 trips still average more than 50 knots, because the cleaning rule only catches isolated jumps in position.</li></ul>
+<!-- PLACEHOLDER FOR ALI: "What I learned". Write it here as a <p>, in your own words. -->
+</div>
+</section>
+<section class="block">
+<h2>How this was built</h2>
+<div>
+<p>Ali defined the project and its questions, ran every step and traced the crashes. Much of the code was written with Claude under his direction. The tests, CI and storage comparison were written and run by Claude at his request.</p>
+</div>
+</section>
+</article>
+<nav class="case-nav" aria-label="Case studies"><a href="../#projects">All projects</a><a href="lahore-pm25-mlops.html">Next: Lahore PM2.5 Forecasting</a></nav>
+</main>
+<footer class="end">
+<p>Ali Moiez, Lahore, Pakistan</p>
+<p>The text on this site was drafted with Claude Code, an AI coding assistant, from the linked repositories.</p>
+</footer>
+</div>
+</body>
+</html>

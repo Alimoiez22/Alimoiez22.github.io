@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lahore Smog Attribution, Ali Moiez</title>
+<meta name="description" content="A study of 644 winter days using satellite fire detections, weather and verified air-quality data, with the hypotheses fixed before any fire or PM2.5 data was downloaded.">
+<meta property="og:title" content="Lahore Smog Attribution, Ali Moiez">
+<meta property="og:description" content="A study of 644 winter days using satellite fire detections, weather and verified air-quality data, with the hypotheses fixed before any fire or PM2.5 data was downloaded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B6E8A'/%3E%3Cpath d='M7 24h4V14H7zm7 0h4V8h-4zm7 0h4V18h-4z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="top">
+<a class="top-name" href="../">Ali Moiez</a>
+<nav class="top-links" aria-label="Sections">
+<a href="../#projects">Projects</a>
+<a href="../#experience">Experience</a>
+<a href="../#education">Education</a>
+<a href="../#skills">Skills</a>
+<a href="../Ali_Moiez_Data_Engineer_CV.pdf">CV</a>
+<a href="../#contact">Contact</a>
+</nav>
+</header>
+<main id="main">
+<article class="case">
+<div class="case-head">
+<h1>Do crop fires upwind explain Lahore's winter smog?</h1>
+<p class="lead">A study of 644 winter days using satellite fire detections, weather and verified air-quality data, with the hypotheses fixed before any fire or PM2.5 data was downloaded.</p>
+<div class="result-line"><strong>+2.4 µg/m³</strong><p>PM2.5 on the same day per 100 more upwind fires (95% CI 0.9 to 3.9). Fire counts gave no significant forecast gain over weather: +0.6 µg/m³ in mean absolute error, 95% CI -1.5 to 2.9.</p></div>
+<div class="actions"><a class="button button-solid" href="https://github.com/Alimoiez22/lahore-smog-attribution">View the repository</a></div>
+</div>
+<section class="block">
+<h2>Question</h2>
+<div>
+<p>Crop burning in Pakistani and Indian Punjab is often blamed for Lahore's winter smog, but still winter air also traps local pollution. How much of the day-to-day change in PM2.5 is explained by fires upwind, once weather is accounted for?</p>
+<!-- PLACEHOLDER FOR ALI: why air quality in Lahore matters to you. Write it here as a <p>. -->
+</div>
+</section>
+<section class="block">
+<h2>Data</h2>
+<div>
+<ul><li><strong>PM2.5:</strong> 34,528 verified hours from the US Diplomatic Post monitor, through my <a href="sentinel-aq.html">Sentinel-AQ</a> pipeline.</li><li><strong>Fires:</strong> NASA FIRMS detections from two VIIRS satellites, 893,470 and 919,457 of them.</li><li><strong>Weather:</strong> hourly ERA5 wind, temperature, humidity, rain and boundary-layer height from Open-Meteo.</li></ul>
+</div>
+</section>
+<section class="block">
+<h2>Architecture</h2>
+<div>
+<ol class="flow"><li>Download and checksum</li><li>Count fires upwind by day</li><li>Pair models with and without fires</li><li>Leave one winter out</li><li>Compare with downwind placebo</li></ol>
+<p>Fires count as upwind when they lie within 30 degrees of the direction the day's wind comes from. Smoke cannot travel from fires downwind, so those act as a placebo.</p>
+<p class="stack">Python, NASA FIRMS, Open-Meteo ERA5, LightGBM, statsmodels</p>
+</div>
+</section>
+<section class="block">
+<h2>Result</h2>
+<div>
+<figure><img src="../assets/smog-effect-by-lag.png" width="1300" height="800" alt="Chart of the change in daily PM2.5 per 100 more fires at lags of 0 to 3 days. Only the same-day upwind interval is clearly above zero."><figcaption>Change in PM2.5 per 100 more fires, with 95% intervals. Upwind fires are blue; the downwind placebo is orange.</figcaption></figure>
+<p>The forecast hypothesis was not supported. The downwind placebo also shows a weak same-day link (+1.1, 95% CI -0.0 to 2.2), so part of the upwind link may be weather that both share.</p>
+</div>
+</section>
+<section class="block">
+<h2>What went wrong</h2>
+<div>
+<p>Four days changed the picture. Around 6 November 2019 the largest upwind fire count in the data coincided with rain, and PM2.5 fell. Without those days, fires one to three days earlier show effects of about 5 to 8 µg/m³ per 100 fires. That check was chosen after seeing the results, so the report labels it a lead and not a finding.</p><p>The weakest part of the method is using one daily wind direction to stand in for the path the air took. The proposed next step is HYSPLIT back-trajectories.</p>
+<!-- PLACEHOLDER FOR ALI: "What I learned". Write it here as a <p>, in your own words. -->
+</div>
+</section>
+<section class="block">
+<h2>How this was built</h2>
+<div>
+<p>Ali reviewed the question, hypotheses and core design choices at checkpoints. Claude Code wrote the code, ran the analysis and drafted the report. Ali approved the interpretation.</p>
+</div>
+</section>
+</article>
+<nav class="case-nav" aria-label="Case studies"><a href="../#projects">All projects</a><a href="sentinel-aq.html">Next: Sentinel-AQ</a></nav>
+</main>
+<footer class="end">
+<p>Ali Moiez, Lahore, Pakistan</p>
+<p>The text on this site was drafted with Claude Code, an AI coding assistant, from the linked repositories.</p>
+</footer>
+</div>
+</body>
+</html>

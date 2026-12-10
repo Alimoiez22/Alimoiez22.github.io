@@ -4,245 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ali Moiez, Data Engineer</title>
-<meta name="description" content="Ali Moiez builds batch and streaming data pipelines on Google Cloud Platform and Microsoft Fabric. Projects, experience and contact.">
+<meta name="description" content="Ali Moiez is a data engineer in Lahore who builds data pipelines and tests that they are right. Projects, experience, education and contact.">
+<meta property="og:title" content="Ali Moiez, Data Engineer">
+<meta property="og:description" content="Ali Moiez is a data engineer in Lahore who builds data pipelines and tests that they are right. Projects, experience, education and contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
---paper: #F7F9FA;
---ink: #16242E;
---muted: #5C6B75;
---line: #DCE3E7;
---sea: #0B6E8A;
---baseline: #A9B6BD;
---display: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
---body: "Public Sans", "Segoe UI", Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-:root {
---paper: #0F1A21;
---ink: #E8EEF1;
---muted: #9AAAB4;
---line: #24343E;
---sea: #5BB8D4;
---baseline: #4A5C67;
-}
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-margin: 0;
-background: var(--paper);
-color: var(--ink);
-font-family: var(--body);
-font-size: 17px;
-line-height: 1.6;
--webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration-color: var(--sea); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-a:hover { color: var(--sea); }
-a:focus-visible { outline: 2px solid var(--sea); outline-offset: 4px; border-radius: 2px; }
-p { margin: 0 0 1em; max-width: 62ch; }
-h1, h2, h3 { font-family: var(--display); margin: 0; }
-.page { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
-/* Top bar */
-.top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 28px 0; }
-.top-name { font-family: var(--display); font-weight: 600; font-size: 18px; text-decoration: none; }
-.top-links { display: flex; gap: 26px; flex-wrap: wrap; font-size: 15px; }
-.top-links a { text-decoration: none; color: var(--muted); }
-.top-links a:hover { color: var(--sea); }
-/* Opening */
-.opening { padding: 72px 0 96px; }
-.opening h1 {
-font-size: clamp(38px, 6.4vw, 76px);
-line-height: 1.04;
-letter-spacing: -0.025em;
-font-weight: 600;
-max-width: 15ch;
-}
-.opening-text { margin-top: 28px; font-size: 19px; color: var(--muted); max-width: 54ch; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.button {
-display: inline-block; padding: 12px 20px; border-radius: 6px;
-border: 1.5px solid var(--ink); text-decoration: none; font-weight: 500; font-size: 16px;
-}
-.button:hover { border-color: var(--sea); }
-.button-solid { background: var(--ink); color: var(--paper); }
-.button-solid:hover { background: var(--sea); color: var(--paper); }
-/* Benchmark figure */
-.benchmark { margin: 72px 0 0; padding: 0; }
-.benchmark-row { margin-bottom: 22px; }
-.benchmark-label { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; font-size: 15px; }
-.benchmark-value { font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1; }
-.track { height: 14px; }
-.bar { height: 100%; border-radius: 2px; transform-origin: left center; animation: grow 1.1s cubic-bezier(.2,.7,.2,1) both; }
-.bar-small { width: 12.7%; min-width: 6px; background: var(--baseline); }
-.bar-large { width: 100%; background: var(--sea); animation-delay: .35s; }
-@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.benchmark figcaption { font-size: 14px; color: var(--muted); max-width: 70ch; }
-/* Sections */
-.block { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 64px 0; border-top: 1px solid var(--line); }
-.block h2 { font-size: 17px; font-weight: 600; color: var(--muted); }
-.project { padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
-.project:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
-.project h3 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 600; margin-bottom: 12px; }
-.project h3 a { text-decoration: none; }
-.project ul { margin: 0 0 16px; padding-left: 20px; max-width: 62ch; }
-.project li { margin-bottom: 6px; }
-.stack { font-size: 15px; color: var(--muted); margin: 0; }
-.role { display: grid; grid-template-columns: 170px 1fr; gap: 24px; margin-bottom: 36px; }
-.role:last-child { margin-bottom: 0; }
-.role-dates { font-size: 15px; color: var(--muted); padding-top: 4px; }
-.role h3 { font-size: 21px; font-weight: 600; }
-.role-place { color: var(--muted); margin-bottom: 10px; }
-.skills { margin: 0; }
-.skills div { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.skills div:first-child { padding-top: 0; }
-.skills div:last-child { border-bottom: 0; }
-.skills dt { font-weight: 600; }
-.skills dd { margin: 0; color: var(--muted); }
-.plain-list { list-style: none; margin: 0; padding: 0; }
-.plain-list li { margin-bottom: 8px; }
-.contact-mail {
-font-family: var(--display); font-weight: 600; letter-spacing: -0.015em;
-font-size: clamp(22px, 3.6vw, 40px); line-height: 1.2; overflow-wrap: anywhere;
-}
-.contact-links { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 22px; }
-.end { padding: 28px 0 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-@media (max-width: 760px) {
-body { font-size: 16px; }
-.opening { padding: 40px 0 64px; }
-.block { grid-template-columns: 1fr; gap: 20px; padding: 48px 0; }
-.role, .skills div { grid-template-columns: 1fr; gap: 4px; }
-.top-links { gap: 16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-html { scroll-behavior: auto; }
-.bar { animation: none; }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B6E8A'/%3E%3Cpath d='M7 24h4V14H7zm7 0h4V8h-4zm7 0h4V18h-4z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="page">
 <header class="top">
-<a class="top-name" href="#top">Ali Moiez</a>
+<a class="top-name" href="#main">Ali Moiez</a>
 <nav class="top-links" aria-label="Sections">
 <a href="#projects">Projects</a>
 <a href="#experience">Experience</a>
+<a href="#education">Education</a>
 <a href="#skills">Skills</a>
+<a href="Ali_Moiez_Data_Engineer_CV.pdf">CV</a>
 <a href="#contact">Contact</a>
 </nav>
 </header>
-<main id="top">
+<main id="main">
 <section class="opening">
+<p class="opening-who">Ali Moiez, Data Engineer, Lahore</p>
 <h1>I build data pipelines and test that they are right.</h1>
-<p class="opening-text">I'm a Computer Science graduate and Data Engineer Intern at NETSOL Technologies in Lahore. I work with batch and streaming pipelines on Google Cloud Platform and Microsoft Fabric.</p>
+<!-- PLACEHOLDER FOR ALI: why data engineering, and why air quality and ships. Write it here as a <p class="opening-text">. -->
 <div class="actions">
-<a class="button button-solid" href="mailto:alimoiezasalamrajputt@gmail.com">Email me</a>
-<a class="button" href="https://github.com/Alimoiez22">View GitHub</a>
+<a class="button button-solid" href="#projects">See my projects</a>
 <a class="button" href="Ali_Moiez_Data_Engineer_CV.pdf">Download CV</a>
+<a class="button" href="https://github.com/Alimoiez22">GitHub</a>
+<a class="button" href="https://www.linkedin.com/in/ali-moiez-/">LinkedIn</a>
 </div>
-<figure class="benchmark">
-<div class="benchmark-row">
-<div class="benchmark-label">
-<span>Spatial index alone</span>
-<span class="benchmark-value">12.6x</span>
-</div>
-<div class="track"><div class="bar bar-small"></div></div>
-</div>
-<div class="benchmark-row">
-<div class="benchmark-label">
-<span>Rows stored in location order</span>
-<span class="benchmark-value">99x</span>
-</div>
-<div class="track"><div class="bar bar-large"></div></div>
-</div>
-<figcaption>Speed-up over a full table scan for a small-area query in my warehouse of 15.8 million ship-tracking messages (median of 10 runs, one laptop, rerun on 1 December 2026 with tuned PostgreSQL settings). Bars are drawn to scale. <a href="https://github.com/Alimoiez22/ais-mobility-warehouse">Read the benchmark</a></figcaption>
-</figure>
 </section>
-<section class="block" id="projects">
-<h2>Projects</h2>
+<section class="featured" id="projects">
+<h2 class="section-title">Featured projects</h2>
+<div class="cards">
+<article class="card">
+<h3>Lahore Smog Attribution</h3>
+<p class="card-number">+2.4 <small>µg/m³</small></p>
+<p>Same-day rise in winter PM2.5 per 100 more crop fires upwind (95% CI 0.9 to 3.9), which may partly be shared weather. Over 644 days, fires added no significant forecast gain over weather alone.</p>
+<p class="card-links"><a href="work/lahore-smog-attribution.html" aria-label="Case study: Lahore Smog Attribution">Case study</a><a href="https://github.com/Alimoiez22/lahore-smog-attribution" aria-label="Code: Lahore Smog Attribution">Code</a></p>
+</article>
+<article class="card">
+<h3>Sentinel-AQ</h3>
+<p class="card-number">0 <small>of 48,672 rows wrong</small></p>
+<p>Published hourly air-quality rows against a full rebuild from the raw files: none missing, extra or wrong.</p>
+<p class="card-links"><a href="work/sentinel-aq.html" aria-label="Case study: Sentinel-AQ">Case study</a><a href="https://github.com/Alimoiez22/sentinel-aq" aria-label="Code: Sentinel-AQ">Code</a></p>
+</article>
+<article class="card">
+<h3>AIS Mobility Data Warehouse</h3>
+<p class="card-number">99× <small>faster</small></p>
+<p>A small-area search over 9.1 million ship positions, after adding a spatial index and storing rows in location order.</p>
+<p class="card-links"><a href="work/ais-mobility-warehouse.html" aria-label="Case study: AIS Mobility Data Warehouse">Case study</a><a href="https://github.com/Alimoiez22/ais-mobility-warehouse" aria-label="Code: AIS Mobility Data Warehouse">Code</a></p>
+</article>
+<article class="card">
+<h3>Lahore PM2.5 Forecasting</h3>
+<p class="card-number">39.6 <small>µg/m³ lower error</small></p>
+<p>Than assuming the air stays as it is, 12 hours ahead (95% CI 26.0 to 53.0). At 48 to 72 hours it is no better than the seasonal average.</p>
+<p class="card-links"><a href="work/lahore-pm25-mlops.html" aria-label="Case study: Lahore PM2.5 Forecasting">Case study</a><a href="https://github.com/Alimoiez22/lahore-pm25-mlops" aria-label="Code: Lahore PM2.5 Forecasting">Code</a></p>
+</article>
+</div>
+</section>
+<section class="block" id="more">
+<h2>More projects</h2>
 <div>
 <article class="project">
-<h3><a href="https://github.com/Alimoiez22/lahore-smog-attribution">Lahore Smog Attribution</a></h3>
-<p>Do crop fires upwind explain Lahore's day-to-day winter PM2.5 once weather is accounted for? A pre-registered study on NASA satellite fires, ERA5 weather and verified PM2.5 from Sentinel-AQ.</p>
-<ul>
-<li>Over 644 winter days, adding upwind fire counts gave no significant forecast gain over weather-only models (leave-one-winter-out cross-validation, block-bootstrap intervals).</li>
-<li>Same-day link of +2.4 µg/m³ per 100 more upwind fires (95% CI 0.9 to 3.9); a downwind-fire placebo showed a weaker link, so part of it may be shared weather.</li>
-<li>A labelled post-hoc check found that four rainy days in November 2019 hide a possible lagged effect; reported as a lead, not a finding.</li>
-</ul>
-<p class="stack">Python, NASA FIRMS, Open-Meteo ERA5, LightGBM, statsmodels</p>
-</article>
-<article class="project">
-<h3><a href="https://github.com/Alimoiez22/sentinel-aq">Sentinel-AQ</a></h3>
-<p>An incremental air-quality pipeline that can recover from failures and prove the recovered data is correct.</p>
-<ul>
-<li>Runs on real OpenAQ PM2.5 data from Lahore.</li>
-<li>Checks every recovery against a golden rebuild.</li>
-<li>Tested with a catalogue of 15 faults and a deterministic policy engine.</li>
-</ul>
-<p class="stack">Python, PostgreSQL, PostGIS, Apache Airflow</p>
-</article>
-<article class="project">
-<h3><a href="https://github.com/Alimoiez22/ais-mobility-warehouse">AIS Mobility Data Warehouse</a></h3>
-<p>A data warehouse built from 15.8 million Danish Maritime Authority ship-tracking messages that reruns end to end with one command.</p>
-<ul>
-<li>Data-quality rules found that 38% of raw messages were exact duplicates and removed 42% of records.</li>
-<li>Star schema with two fact tables, positions and trips.</li>
-<li>Eight analytical questions answered with SQL ROLLUP, CUBE and spatial queries.</li>
-<li>Three storage designs (points, grid cells, MobilityDB trips) compared on nine queries for size, speed and accuracy, with 40 automated tests.</li>
-</ul>
-<p class="stack">PostgreSQL, PostGIS, MobilityDB, Docker</p>
-</article>
-<article class="project">
 <h3><a href="https://github.com/Alimoiez22/ais-streaming-lakehouse">AIS Streaming Lakehouse</a></h3>
-<p>Apache Flink and Spark Structured Streaming run the same three workloads on a replayed, disordered stream of real ship positions, and every output row is checked against an exact DuckDB ground truth.</p>
-<ul>
-<li>72 runs on one laptop under equal CPU and memory limits; with no disorder both engines matched the truth, apart from 19 rows traced to a defect in my own ground truth that is documented in the repository.</li>
-<li>With heavy disorder and a 10-second watermark, 43% of Flink's and 64% of Spark's 5-minute windows were exactly right; Spark left out fewer late messages than Flink at the same watermark delay, at a replay speed of 20 times real time.</li>
-<li>Results became visible in committed Parquet after a median of about 3 seconds in Flink and 9 seconds in Spark; killing either engine mid-run produced no duplicated rows in six runs.</li>
-<li>A single-machine study with default settings, not a cluster benchmark; 52 unit tests and an end-to-end test of both engines in CI.</li>
-</ul>
+<p>Apache Flink and Spark read the same disordered stream of real ship positions, and every result is checked against an exact answer. Under heavy disorder with a 10-second watermark, 43% of Flink's and 64% of Spark's 5-minute windows were exactly right. The design decisions were drafted with Claude; the first four were reviewed one by one and the rest accepted as a batch.</p>
 <p class="stack">Kafka, Flink SQL, PySpark Structured Streaming, DuckDB, Parquet, Docker</p>
 </article>
 <article class="project">
-<h3><a href="https://github.com/Alimoiez22/lahore-pm25-mlops">Lahore PM2.5 Forecasting with MLOps</a></h3>
-<p>Hourly and next-day PM2.5 forecasts for Lahore built on Sentinel-AQ's verified data, always scored next to simple baselines.</p>
-<ul>
-<li>LightGBM beat persistence at 6, 12, 24 and 72 hours on a held-out year, and did not at 1 hour, 48 hours or next-day.</li>
-<li>Forecast weather that was truly available at issue time did not help; observed weather is shown only as an upper bound.</li>
-<li>Leakage tests, an MLflow registry with manual promotion, a FastAPI service and drift monitoring, with 92 automated tests.</li>
-</ul>
-<p class="stack">Python, LightGBM, MLflow, FastAPI, DuckDB</p>
-</article>
-<article class="project">
 <h3><a href="https://github.com/Alimoiez22/ais-vessel-type-classification">Vessel-Type Classification from AIS Movement</a></h3>
-<p>Predicting what kind of ship a vessel is from how it moves, on three days of Danish ship-tracking data.</p>
-<ul>
-<li>Macro-F1 of 0.62 on new vessels the same day and 0.45 to 0.47 on new vessels on other days, against 0.18 for a speed rule.</li>
-<li>Splitting track segments at random instead of by vessel inflated the score by 0.16.</li>
-<li>Calibration, grouped permutation importance and bootstrap intervals resampled by vessel, with 66 automated tests.</li>
-</ul>
+<p>Predicting a ship's type from how it moves. Macro-F1 was 0.62 on new vessels the same day and 0.45 to 0.47 on other days. Splitting the data at random instead of by vessel would have inflated the score by 0.16. The design decisions were drafted with Claude and accepted as a batch.</p>
 <p class="stack">Python, scikit-learn, DuckDB</p>
 </article>
 <article class="project">
 <h3><a href="https://github.com/Alimoiez22/retail-forecasting-inventory-health">Retail Sales Forecasting and Inventory Health</a></h3>
-<p>My final-year project at Islamia University of Bahawalpur: forecasting Store &times; SKU retail sales and reporting on inventory health.</p>
-<ul>
-<li>Schema-validated ETL exporting a Power BI Star Schema (<code>FactSales</code>, <code>FactInventory</code>, <code>FactForecast</code>, <code>DimStore</code>, <code>DimSKU</code>, <code>DimDate</code>).</li>
-<li>Chronological XGBoost forecasting tracked in MLflow (11.28% MAPE vs. 17.42% 28-day mean baseline), served via FastAPI, interactive dashboard, and Docker with 14 automated tests.</li>
-</ul>
+<p>My final-year project at Islamia University of Bahawalpur: store and product sales forecasts with 11.28% MAPE, against 17.42% for a 28-day average.</p>
 <p class="stack">Python, XGBoost, MLflow, FastAPI, Docker, Power BI</p>
 </article>
 <article class="project">
 <h3>RoomSentinel</h3>
 <p>A hotel platform that flags likely booking cancellations and advises on overbooking, built by a team of four at NETSOL.</p>
-<ul>
-<li>I owned the business requirements and KPI definitions.</li>
-<li>I built the Power BI semantic model, DAX measures and a 3-page dashboard, and led validation and documentation.</li>
-<li>The team's pipeline used PySpark, Delta Lake and a logistic regression model tracked in MLflow.</li>
-</ul>
+<p>
+I owned the business requirements and KPI definitions.
+I built the Power BI semantic model, DAX measures and a 3-page dashboard, and led validation and documentation.
+The team's pipeline used PySpark, Delta Lake and a logistic regression model tracked in MLflow.
+</p>
 <p class="stack">Microsoft Fabric, Power BI, scikit-learn</p>
 </article>
 </div>
@@ -266,6 +117,11 @@ html { scroll-behavior: auto; }
 <p>Built 4 Power BI dashboards that reduced reporting time by 30%. Defined KPIs with stakeholders that informed 3 strategic decisions, working from more than 50,000 rows of cross-departmental data in SQL and Excel.</p>
 </div>
 </div>
+</div>
+</section>
+<section class="block" id="education">
+<h2>Education</h2>
+<div>
 <div class="role">
 <div class="role-dates">Sep 2022 to Jun 2026</div>
 <div>
@@ -306,7 +162,10 @@ html { scroll-behavior: auto; }
 </div>
 </section>
 </main>
-<footer class="end">Ali Moiez, Lahore, Pakistan</footer>
+<footer class="end">
+<p>Ali Moiez, Lahore, Pakistan</p>
+<p>The text on this site was drafted with Claude Code, an AI coding assistant, from the linked repositories.</p>
+</footer>
 </div>
 </body>
 </html>

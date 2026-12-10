@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lahore PM2.5 Forecasting, Ali Moiez</title>
+<meta name="description" content="Hourly and next-day PM2.5 forecasts, always scored beside simple baselines, with a model registry, an API and monitoring.">
+<meta property="og:title" content="Lahore PM2.5 Forecasting, Ali Moiez">
+<meta property="og:description" content="Hourly and next-day PM2.5 forecasts, always scored beside simple baselines, with a model registry, an API and monitoring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B6E8A'/%3E%3Cpath d='M7 24h4V14H7zm7 0h4V8h-4zm7 0h4V18h-4z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="top">
+<a class="top-name" href="../">Ali Moiez</a>
+<nav class="top-links" aria-label="Sections">
+<a href="../#projects">Projects</a>
+<a href="../#experience">Experience</a>
+<a href="../#education">Education</a>
+<a href="../#skills">Skills</a>
+<a href="../Ali_Moiez_Data_Engineer_CV.pdf">CV</a>
+<a href="../#contact">Contact</a>
+</nav>
+</header>
+<main id="main">
+<article class="case">
+<div class="case-head">
+<h1>Forecasting Lahore's air, and where the forecast stops helping</h1>
+<p class="lead">Hourly and next-day PM2.5 forecasts, always scored beside simple baselines, with a model registry, an API and monitoring.</p>
+<div class="result-line"><strong>39.6 µg/m³</strong><p>lower mean absolute error than persistence at 12 hours (95% CI 26.0 to 53.0), on a held-out test year.</p></div>
+<div class="actions"><a class="button button-solid" href="https://github.com/Alimoiez22/lahore-pm25-mlops">View the repository</a></div>
+</div>
+<section class="block">
+<h2>Question</h2>
+<div>
+<p>How much does a machine-learning model improve on simple guesses, such as assuming the air stays the same? Do weather forecasts help? Can monitoring spot trouble before the true values arrive?</p>
+<!-- PLACEHOLDER FOR ALI: why this problem matters to you and what you expected (also box 1 of docs/report_notes.md in that repo). Write it here as a <p>. -->
+</div>
+</section>
+<section class="block">
+<h2>Data</h2>
+<div>
+<p>Verified hourly PM2.5 from <a href="sentinel-aq.html">Sentinel-AQ</a>, with weather from Open-Meteo. The test period for the main station runs from 1 February 2024 to 18 February 2025.</p>
+</div>
+</section>
+<section class="block">
+<h2>Architecture</h2>
+<div>
+<ol class="flow"><li>Verified PM2.5 and weather</li><li>Features known at issue time</li><li>Baselines and LightGBM</li><li>Test year</li><li>Model registry</li><li>API and monitoring</li></ol>
+<p>A feature may only use what was known when the forecast was made, and automated tests enforce that. A new model replaces the current one only when a named person approves it.</p>
+<p class="stack">Python, LightGBM, MLflow, FastAPI, DuckDB</p>
+</div>
+</section>
+<section class="block">
+<h2>Result</h2>
+<div>
+<figure><img src="../assets/pm25-mae-by-horizon.png" width="1350" height="690" alt="Line chart of forecast error from 1 to 72 hours ahead. The model is well below persistence at 6 and 12 hours and level with climatology at 48 and 72."><figcaption>Forecast error by hours ahead; lower is better. Methods marked upper bound use observed weather that would not be available in real use.</figcaption></figure>
+<p>The model beats persistence at 6, 12, 24 and 72 hours. At 1 hour, 48 hours and for the next-day mean the difference is not clear. At 48 and 72 hours it does no better than climatology, the average for that hour and month.</p>
+</div>
+</section>
+<section class="block">
+<h2>What went wrong</h2>
+<div>
+<ul><li>Archived weather forecasts did not lower the error at any horizon, and made it worse at 1 and 6 hours.</li><li>The drift alarm fired in every window with enough data to score. With about 50 rows per window, two samples of the same data would set it off about half the time, so it could not warn of anything.</li><li>The pipeline publishes a day about three days late. With data that old, the model is no better than climatology.</li></ul>
+<!-- PLACEHOLDER FOR ALI: "What I learned". Write it here as a <p>, in your own words. -->
+</div>
+</section>
+<section class="block">
+<h2>How this was built</h2>
+<div>
+<p>Claude Code wrote the code, tests and documents and ran the experiments from Ali's brief. Ali reviewed the 25 design decisions and approved the interpretation.</p>
+</div>
+</section>
+</article>
+<nav class="case-nav" aria-label="Case studies"><a href="../#projects">All projects</a><a href="lahore-smog-attribution.html">Next: Lahore Smog Attribution</a></nav>
+</main>
+<footer class="end">
+<p>Ali Moiez, Lahore, Pakistan</p>
+<p>The text on this site was drafted with Claude Code, an AI coding assistant, from the linked repositories.</p>
+</footer>
+</div>
+</body>
+</html>

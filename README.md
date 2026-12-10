@@ -1,8 +1,11 @@
-# Ali Moiez — Data Engineering Portfolio
+# Ali Moiez, portfolio
 
-Personal portfolio website hosted on GitHub Pages at **<https://alimoiez22.github.io/>**.
+Source of <https://alimoiez22.github.io/>, hosted on GitHub Pages. Plain HTML and CSS.
 
-## Contents
+- `index.html`: home page
+- `work/`: one case study per featured project
+- `assets/`: figures copied from the project repositories
+- `style.css`, `DESIGN.md`: styles and the design decisions behind them
+- `Ali_Moiez_Data_Engineer_CV.pdf`: CV
 
-- [`index.html`](index.html) — Static portfolio featuring benchmarked Data Engineering, Streaming Lakehouse, Data Warehouse, and MLOps projects, NETSOL Technologies & Kangaroo Ventures experience, technical stack, and contact links.
-- [`Ali_Moiez_CV.pdf`](Ali_Moiez_CV.pdf) — Current downloadable CV.
+Comments marked `PLACEHOLDER FOR ALI` are for text only Ali can write. The site was built and its text drafted with Claude Code.
