@@ -96,8 +96,8 @@ export const certificates = [
 ];
 
 export const experience = [
-  ['netsol', 'Data Engineer Intern', 'NETSOL Technologies, Lahore', 'Oct 2026 to present', 'I build batch and streaming pipelines with Pub/Sub, Dataflow and BigQuery, bring data in with Microsoft Fabric, and transform it with PySpark into Delta Lake.'],
-  ['netsol', 'Big Data Analytics Trainee', 'NETSOL and NAVTTC, Lahore', 'Sep 2026 to present', 'Selected for Cohort 2 of a fully funded three-month program in cloud data engineering.'],
+  ['netsol', 'Data Engineering Intern', 'NETSOL Technologies, Lahore', 'Oct to Dec 2026', 'I build batch and streaming pipelines with Pub/Sub, Dataflow and BigQuery, bring data in with Microsoft Fabric, and transform it with PySpark into Delta Lake.'],
+  ['netsol', 'Big Data Analytics Trainee', 'NETSOL and NAVTTC, Lahore', 'Sep to Oct 2026', 'Selected for Cohort 2 of a fully funded program in cloud data engineering.'],
   ['kangaroo', 'Business Analytics Intern', 'Kangaroo Ventures, remote', 'Jun to Aug 2025', 'Built four Power BI dashboards that reduced reporting time by 30%, and helped analyze more than 50,000 rows of data.'],
   [null, 'Lead Generation and Reporting Assistant', 'Freelance', 'Jun 2022 to Oct 2024', ''],
   ['iub', 'BS Computer Science', 'Islamia University of Bahawalpur', 'Sep 2022 to Jun 2026', ''],
