@@ -1,0 +1,16 @@
+{
+  "name": "ali-moiez-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/build.jsx --bundle --platform=node --format=cjs --jsx=automatic --loader:.css=empty --outfile=node_modules/.cache/build.cjs --log-level=warning && node node_modules/.cache/build.cjs"
+  },
+  "devDependencies": {
+    "@astryxdesign/core": "0.7.23",
+    "@astryxdesign/theme-neutral": "0.7.23",
+    "@stylexjs/stylex": "0.19.2",
+    "esbuild": "0.28.2",
+    "purgecss": "9.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

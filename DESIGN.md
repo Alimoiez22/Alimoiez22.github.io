@@ -1,17 +1,20 @@
-# Design
+# Design plan
 
-Direction: a calm technical paper. The measured result is the largest thing on each card and page; everything else stays quiet. Based on the site's existing look, not on other sites.
+**Idea:** a quiet black page where the work carries the colour. The reference is a minimal portfolio Ali chose: black background, very thin large type, and big pictures of the work.
 
-| Token | Light | Dark | Role |
-|---|---|---|---|
-| paper | #F7F9FA | #0F1A21 | Background |
-| ink | #16242E | #E8EEF1 | Text, solid button |
-| muted | #54636D | #9AAAB4 | Secondary text |
-| line | #DCE3E7 | #24343E | Rules and borders |
-| sea | #0B6E8A | #5BB8D4 | Links, focus, the result rule |
+**Who it is for:** recruiters and data teams. **What it should get them to do:** open a project, then the CV or email.
 
-- **Type:** Bricolage Grotesque 600 for headings and numbers; Public Sans 400 to 600 for text. Body 17px (16px on phones), lines up to 64 characters.
-- **Space:** 1040px page, 56px between sections, thin rules between blocks.
-- **Shape:** 6px radius, no shadows.
-- **Figures:** straight from the project repository, on a white panel so they stay readable in dark mode.
-- **Numbers:** every number comes from the project's README, report or results file.
+| Part | Choice |
+|---|---|
+| Signature | A line drawing of Ali's ship-data warehouse in three trays (raw, clean, served). It opens up under the pointer. |
+| Type | Albert Sans: 200 for headings, 400 for text, 500 for names |
+| Colour | Near-black paper, off-white ink, one sea-blue accent for the main button, focus and the drawing |
+| Pictures | Real charts and dashboards. Clicking one opens all the pictures of that project. |
+| Logos | From Ali's LinkedIn profile, at one size. They belong to their owners. |
+| Motion | Only the drawing and hover colours. None under reduced motion. |
+
+**Order:** name, selected work, first projects, certificates, experience and education, about, contact.
+
+**Numbers:** each comes from a project's README, report or results file, the dashboard shown, or Ali's LinkedIn profile.
+
+**Design tools:** [Astryx](https://github.com/facebook/astryx) components, the [Hairline](https://github.com/lucasmarkes/hairline) drawing engine, and the [Hallmark](https://github.com/nutlope/hallmark) and [unslop](https://github.com/heydamir/unslop) (Damir Sokolovsky, CC BY 4.0) design rules.

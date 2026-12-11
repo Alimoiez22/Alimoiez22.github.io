@@ -1,0 +1,52 @@
+<main id="main">
+<article class="case">
+<div class="case-head">
+<h1>A pipeline that proves its numbers are right after a failure</h1>
+<p class="lead">An incremental air-quality pipeline for Lahore that detects faults, repairs the ones it safely can, and checks every recovery against a rebuild from scratch.</p>
+<div class="result-line"><strong>0 wrong</strong><p>rows out of 48,672 published hourly measurements, compared with a full rebuild from the raw files. None were missing or extra either.</p></div>
+<div class="actions"><a class="button button-solid" href="https://github.com/Alimoiez22/sentinel-aq">View the repository</a></div>
+</div>
+<section class="block">
+<h2>Question</h2>
+<div>
+<p>A pipeline that finishes after a failure can still publish wrong numbers. Does automatic recovery with strict limits leave the published data correct more often than simply retrying, without acting where a person should decide?</p>
+<!-- PLACEHOLDER FOR ALI: why data engineering. Write it here as a <p>. -->
+</div>
+</section>
+<section class="block">
+<h2>Data</h2>
+<div>
+<p>Hourly PM2.5 from the public <a href="https://openaq.org">OpenAQ</a> archive for two Lahore stations: the US Diplomatic Post monitor (2019 to 2025) and an AirGradient sensor in Model Town (2025 to 2026).</p>
+</div>
+</section>
+<section class="block">
+<h2>Architecture</h2>
+<div>
+<ol class="flow"><li>OpenAQ archive</li><li>Raw store with checksums</li><li>Quality rules</li><li>Hourly facts</li><li>Daily and monthly tables</li><li>Compare with rebuild</li></ol>
+<p>Each stage runs in one transaction, so a crash leaves all of its work or none of it. Each write replaces a full day of data, so running it again is safe. When something breaks, a classifier picks one allowed repair or asks a person.</p>
+<p class="stack">Python, PostgreSQL, PostGIS, Apache Airflow, Docker</p>
+</div>
+</section>
+<section class="block">
+<h2>Result</h2>
+<div>
+<figure><img src="../assets/sentinel-recovery.svg" width="760" height="320" alt="Bar chart of fault types on real Lahore data, comparing retries only with guarded recovery. Guarded recovery handles every type except F5."><figcaption>Share of trials handled as expected for each fault type, on real Lahore files. Red is retries only; blue is guarded recovery. F0 is the run with no fault.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">75 trials with faults, real data</th><th scope="col">Retries only</th><th scope="col">Guarded</th></tr></thead><tbody><tr><td>Handled as expected</td><td>40</td><td>70</td></tr><tr><td>Correct published output</td><td>60</td><td>70</td></tr><tr><td>Sent to a person</td><td>0</td><td>25</td></tr><tr><td>Wrong values published</td><td>0</td><td>0</td></tr></tbody></table></div><p>"Handled as expected" means the output was correct and a person was asked when one was needed. The five guarded failures are all one fault type, an unknown file layout, which waits for a person by design.</p>
+</div>
+</section>
+<section class="block">
+<h2>What went wrong</h2>
+<div>
+<ul><li>Missing readings coded as -999 were blocking 392 days. Treating them as missing hours brought blocked days down to 16.</li><li>A flaw in the fault injector only appeared on real files. It was fixed and the experiments were run again.</li><li>Under the Windows command prompt, a safety check on the delete command failed open and removed the database volumes, which were empty. The check now refuses to run outside a POSIX shell.</li></ul>
+<!-- PLACEHOLDER FOR ALI: "What I learned". Write it here as a <p>, in your own words. -->
+</div>
+</section>
+<section class="block">
+<h2>How this was built</h2>
+<div>
+<p>Developed by Ali with Claude as an AI pair programmer. The repository has 22 decision records, which Ali reviewed and accepted.</p>
+</div>
+</section>
+</article>
+<nav class="case-nav" aria-label="Case studies"><a href="../#projects">All projects</a><a href="ais-mobility-warehouse.html">Next: AIS Mobility Data Warehouse</a></nav>
+</main>
