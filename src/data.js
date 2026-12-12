@@ -4,56 +4,56 @@ const report = (repo) => `${GH}${repo}/blob/HEAD/report/Project_Report.pdf`;
 
 export const featured = [
   {
-    name: 'RoomSentinel', fit: 'full',
+    name: 'RoomSentinel', area: 'Analytics and BI', toolKeys: ['fabric','powerbi','dax'], fit: 'full',
     text: 'Flags hotel bookings likely to be cancelled. A team of four at NETSOL built it; my part was the Power BI model and a four-page report on 51 DAX measures over 119,390 bookings.',
     tools: 'Microsoft Fabric, Power BI, DAX',
     images: [['room-1', 'Booking overview'], ['room-2', 'Demand calendar'], ['room-3', 'Cancellation drivers'], ['room-4', 'Cancellation risk model']],
     links: [],
   },
   {
-    name: 'AIS Mobility Data Warehouse', fit: 'shot',
+    name: 'AIS Mobility Data Warehouse', area: 'Data Engineering', toolKeys: ['postgres','postgis','mobilitydb','docker'], fit: 'shot',
     text: 'A warehouse built from 15.8 million ship reports. Storing rows in location order made a small-area search 99 times faster.',
     tools: 'PostgreSQL, PostGIS, MobilityDB, Docker',
     images: [['ais-1', 'One day of shipping in Danish waters'], ['ais-2', 'Conceptual schema'], ['ais-3', 'Spatial index benchmark']],
     links: [['Case study', 'work/ais-mobility-warehouse.html'], ['Live dashboard', 'https://alimoiez22.github.io/ais-mobility-warehouse/'], ['Code', GH + 'ais-mobility-warehouse'], ['Report', report('ais-mobility-warehouse')]],
   },
   {
-    name: 'Sentinel-AQ', fit: 'chart',
+    name: 'Sentinel-AQ', area: 'Data Engineering', toolKeys: ['python','postgres','postgis','airflow','docker'], fit: 'chart',
     text: 'An air-quality pipeline that repairs itself and proves it: none of 48,672 published rows were wrong against a full rebuild.',
     tools: 'Python, PostgreSQL, PostGIS, Airflow, Docker',
     images: [['sentinel-3', 'Monthly PM2.5 in Lahore'], ['sentinel-1', 'Operations dashboard'], ['sentinel-2', 'Airflow pipeline']],
     links: [['Case study', 'work/sentinel-aq.html'], ['Code', GH + 'sentinel-aq'], ['Report', report('sentinel-aq')]],
   },
   {
-    name: 'Lahore PM2.5 Forecasting', fit: 'chart',
+    name: 'Lahore PM2.5 Forecasting', area: 'Machine Learning', toolKeys: ['python','lightgbm','mlflow','fastapi'], fit: 'chart',
     text: 'Twelve hours ahead, its error is 39.6 µg/m³ lower than assuming the air stays as it is. At 48 to 72 hours it is no better than the seasonal average.',
     tools: 'LightGBM, MLflow, FastAPI',
     images: [['pm25-1', 'Forecast error by horizon'], ['pm25-2', 'Interval coverage by month']],
     links: [['Case study', 'work/lahore-pm25-mlops.html'], ['Code', GH + 'lahore-pm25-mlops'], ['Report', report('lahore-pm25-mlops')]],
   },
   {
-    name: 'Lahore Smog Attribution', fit: 'chart',
+    name: 'Lahore Smog Attribution', area: 'Machine Learning', toolKeys: ['python','pandas','matplotlib'], fit: 'chart',
     text: 'Do crop fires explain Lahore’s smog? Over 644 winter days, they added no significant forecast gain over weather alone. The one clear link is on the same day, and may partly be shared weather.',
     tools: 'Python, satellite fire data, ERA5 weather',
     images: [['smog-1', 'Effect of upwind fires by day']],
     links: [['Case study', 'work/lahore-smog-attribution.html'], ['Code', GH + 'lahore-smog-attribution'], ['Report', report('lahore-smog-attribution')]],
   },
   {
-    name: 'Retail Sales Forecasting', fit: 'chart',
+    name: 'Retail Sales Forecasting', area: 'Final Year Project', toolKeys: ['python','xgboost','mlflow','fastapi','powerbi'], fit: 'chart',
     text: 'My final-year project. Store and product forecasts with 11.28% error, against 17.42% for a 28-day average.',
     tools: 'XGBoost, MLflow, FastAPI, Power BI',
     images: [['fyp-1', 'XGBoost against simple baselines'], ['fyp-2', 'Forecast and stock cover']],
-    links: [['Code', GH + 'retail-forecasting-inventory-health'], ['Report', report('retail-forecasting-inventory-health')]],
+    links: [['Project page', 'final-year-project.html'], ['Code', GH + 'retail-forecasting-inventory-health'], ['Report', report('retail-forecasting-inventory-health')]],
   },
   {
-    name: 'AIS Streaming Lakehouse', fit: 'chart',
+    name: 'AIS Streaming Lakehouse', area: 'Data Engineering', toolKeys: ['kafka','flink','spark','duckdb'], fit: 'chart',
     text: 'Flink and Spark read the same disordered ship data. Under heavy disorder, 43% of Flink’s and 64% of Spark’s five-minute windows were exactly right.',
     tools: 'Kafka, Flink SQL, PySpark, DuckDB',
     images: [['stream-1', 'Correctness by watermark delay'], ['stream-2', 'Resource use']],
     links: [['Code', GH + 'ais-streaming-lakehouse'], ['Report', report('ais-streaming-lakehouse')]],
   },
   {
-    name: 'Vessel-Type Classification', fit: 'chart',
+    name: 'Vessel-Type Classification', area: 'Machine Learning', toolKeys: ['python','sklearn','duckdb'], fit: 'chart',
     text: 'Predicts a ship’s type from how it moves. Macro-F1 is 0.62 on new ships the same day, and 0.45 to 0.47 on other days.',
     tools: 'Python, scikit-learn, DuckDB',
     images: [['vessel-1', 'Confusion matrices'], ['vessel-2', 'Effect of data leakage']],
@@ -103,11 +103,17 @@ export const experience = [
   ['iub', 'BS Computer Science', 'Islamia University of Bahawalpur', 'Sep 2022 to Jun 2026', ''],
 ];
 
-export const skills = [
-  ['Data engineering', 'ETL and ELT, batch and streaming pipelines, star schemas, PySpark, Delta Lake, Kafka, Flink SQL, Airflow'],
-  ['Cloud', 'BigQuery, Dataflow, Pub/Sub, Microsoft Fabric'],
-  ['Code and databases', 'Python, SQL, T-SQL, PostgreSQL, PostGIS, MobilityDB, DuckDB'],
-  ['Machine learning', 'scikit-learn, XGBoost, MLflow'],
-  ['Analytics', 'Power BI, DAX, Tableau, Looker Studio, Excel'],
-  ['Tools', 'Docker, Git, FastAPI, Jupyter'],
-];
+
+// Tools shown with logos: key -> [name, logo file in assets/tools]. Only tools used in a project or at work.
+export const tools = {
+  python: ['Python', 'python'], sql: ['SQL', 'sql'], spark: ['PySpark', 'apachespark'], delta: ['Delta Lake', 'delta'],
+  kafka: ['Kafka', 'apachekafka'], flink: ['Flink SQL', 'apacheflink'], airflow: ['Airflow', 'apacheairflow'], docker: ['Docker', 'docker'],
+  gcp: ['Google Cloud', 'googlecloud'], bigquery: ['BigQuery', 'googlebigquery'], dataflow: ['Dataflow', 'googledataflow'], pubsub: ['Pub/Sub', 'googlepubsub'],
+  fabric: ['Microsoft Fabric', 'fabric'], postgres: ['PostgreSQL', 'postgresql'], postgis: ['PostGIS', 'postgis'], mobilitydb: ['MobilityDB', 'mobilitydb'],
+  duckdb: ['DuckDB', 'duckdb'], sqlserver: ['T-SQL', 'microsoftsqlserver'], powerbi: ['Power BI', 'powerbi'], dax: ['DAX', 'dax'],
+  tableau: ['Tableau', 'tableau'], lookerstudio: ['Looker Studio', 'lookerstudio'], excel: ['Excel', 'excel'], pandas: ['pandas', 'pandas'],
+  numpy: ['NumPy', 'numpy'], sklearn: ['scikit-learn', 'scikitlearn'], xgboost: ['XGBoost', 'xgboost'], lightgbm: ['LightGBM', 'lightgbm'],
+  mlflow: ['MLflow', 'mlflow'], matplotlib: ['Matplotlib', 'matplotlib'], fastapi: ['FastAPI', 'fastapi'], pytest: ['pytest', 'pytest'],
+  git: ['Git', 'git'], github: ['GitHub', 'github'], actions: ['GitHub Actions', 'githubactions'], jupyter: ['Jupyter', 'jupyter'],
+  vscode: ['VS Code', 'vscode'], claude: ['Claude Code', 'claude'],
+};

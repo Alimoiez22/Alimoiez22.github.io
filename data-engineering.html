@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Engineering, Ali Moiez</title>
+<meta name="description" content="Warehouses, batch and streaming pipelines, and the checks that show their output is right.">
+<meta property="og:title" content="Data Engineering, Ali Moiez">
+<meta property="og:description" content="Warehouses, batch and streaming pipelines, and the checks that show their output is right.">
+<meta property="og:image" content="https://alimoiez22.github.io/assets/logos/photo.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;600&amp;display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23000'/%3E%3Cpath d='M8 23L14 9l6 14M10.5 18h7M21 23V11l3 6 3-6v12' fill='none' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<nav aria-label="Main"><a href="index.html">Highlights</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="certificates.html">Certificates</a><a href="https://github.com/Alimoiez22">GitHub</a><a href="Ali_Moiez_Data_Engineer_CV.pdf">CV</a></nav>
+</header>
+<main id="main">
+<section class="page-head plain"><div><p class="kicker">Projects</p><h1>Data Engineering</h1><p class="lead">Warehouses, batch and streaming pipelines, and the checks that show their output is right.</p></div></section>
+<section class="band"><div class="projects"><article class="project reveal">
+<div class="shot shot"><a href="assets/work/ais-1.webp" data-group="AIS Mobility Data Warehouse" data-caption="One day of shipping in Danish waters"><img src="assets/work/ais-1.webp" width="1500" height="1536" alt="AIS Mobility Data Warehouse: One day of shipping in Danish waters" loading="eager"></a><a href="assets/work/ais-2.webp" data-group="AIS Mobility Data Warehouse" data-caption="Conceptual schema" class="extra" aria-label="AIS Mobility Data Warehouse: Conceptual schema">Conceptual schema</a><a href="assets/work/ais-3.webp" data-group="AIS Mobility Data Warehouse" data-caption="Spatial index benchmark" class="extra" aria-label="AIS Mobility Data Warehouse: Spatial index benchmark">Spatial index benchmark</a><span class="count">3 pictures</span></div>
+<div class="project-text">
+
+<h3>AIS Mobility Data Warehouse</h3>
+<p>A warehouse built from 15.8 million ship reports. Storing rows in location order made a small-area search 99 times faster.</p>
+<ul class="tool-row"><li class="tool"><img src="assets/tools/postgresql.svg" alt="" width="40" height="40" loading="lazy"><span>PostgreSQL</span></li><li class="tool"><img src="assets/tools/postgis.svg" alt="" width="40" height="40" loading="lazy"><span>PostGIS</span></li><li class="tool"><img src="assets/tools/mobilitydb.svg" alt="" width="40" height="40" loading="lazy"><span>MobilityDB</span></li><li class="tool"><img src="assets/tools/docker.svg" alt="" width="40" height="40" loading="lazy"><span>Docker</span></li></ul>
+<p class="buttons"><a href="work/ais-mobility-warehouse.html">Case study</a><a href="https://alimoiez22.github.io/ais-mobility-warehouse/">Live dashboard</a><a href="https://github.com/Alimoiez22/ais-mobility-warehouse">Code</a><a href="https://github.com/Alimoiez22/ais-mobility-warehouse/blob/HEAD/report/Project_Report.pdf">Report</a></p>
+</div>
+</article><article class="project reveal">
+<div class="shot chart"><a href="assets/work/sentinel-3.webp" data-group="Sentinel-AQ" data-caption="Monthly PM2.5 in Lahore"><img src="assets/work/sentinel-3.webp" width="790" height="300" alt="Sentinel-AQ: Monthly PM2.5 in Lahore" loading="lazy"></a><a href="assets/work/sentinel-1.webp" data-group="Sentinel-AQ" data-caption="Operations dashboard" class="extra" aria-label="Sentinel-AQ: Operations dashboard">Operations dashboard</a><a href="assets/work/sentinel-2.webp" data-group="Sentinel-AQ" data-caption="Airflow pipeline" class="extra" aria-label="Sentinel-AQ: Airflow pipeline">Airflow pipeline</a><span class="count">3 pictures</span></div>
+<div class="project-text">
+
+<h3>Sentinel-AQ</h3>
+<p>An air-quality pipeline that repairs itself and proves it: none of 48,672 published rows were wrong against a full rebuild.</p>
+<ul class="tool-row"><li class="tool"><img src="assets/tools/python.svg" alt="" width="40" height="40" loading="lazy"><span>Python</span></li><li class="tool"><img src="assets/tools/postgresql.svg" alt="" width="40" height="40" loading="lazy"><span>PostgreSQL</span></li><li class="tool"><img src="assets/tools/postgis.svg" alt="" width="40" height="40" loading="lazy"><span>PostGIS</span></li><li class="tool"><img src="assets/tools/apacheairflow.svg" alt="" width="40" height="40" loading="lazy"><span>Airflow</span></li><li class="tool"><img src="assets/tools/docker.svg" alt="" width="40" height="40" loading="lazy"><span>Docker</span></li></ul>
+<p class="buttons"><a href="work/sentinel-aq.html">Case study</a><a href="https://github.com/Alimoiez22/sentinel-aq">Code</a><a href="https://github.com/Alimoiez22/sentinel-aq/blob/HEAD/report/Project_Report.pdf">Report</a></p>
+</div>
+</article><article class="project reveal">
+<div class="shot chart"><a href="assets/work/stream-1.webp" data-group="AIS Streaming Lakehouse" data-caption="Correctness by watermark delay"><img src="assets/work/stream-1.webp" width="1500" height="1070" alt="AIS Streaming Lakehouse: Correctness by watermark delay" loading="lazy"></a><a href="assets/work/stream-2.webp" data-group="AIS Streaming Lakehouse" data-caption="Resource use" class="extra" aria-label="AIS Streaming Lakehouse: Resource use">Resource use</a><span class="count">2 pictures</span></div>
+<div class="project-text">
+
+<h3>AIS Streaming Lakehouse</h3>
+<p>Flink and Spark read the same disordered ship data. Under heavy disorder, 43% of Flink’s and 64% of Spark’s five-minute windows were exactly right.</p>
+<ul class="tool-row"><li class="tool"><img src="assets/tools/apachekafka.svg" alt="" width="40" height="40" loading="lazy"><span>Kafka</span></li><li class="tool"><img src="assets/tools/apacheflink.svg" alt="" width="40" height="40" loading="lazy"><span>Flink SQL</span></li><li class="tool"><img src="assets/tools/apachespark.svg" alt="" width="40" height="40" loading="lazy"><span>PySpark</span></li><li class="tool"><img src="assets/tools/duckdb.svg" alt="" width="40" height="40" loading="lazy"><span>DuckDB</span></li></ul>
+<p class="buttons"><a href="https://github.com/Alimoiez22/ais-streaming-lakehouse">Code</a><a href="https://github.com/Alimoiez22/ais-streaming-lakehouse/blob/HEAD/report/Project_Report.pdf">Report</a></p>
+</div>
+</article></div><h2 class="section-title reveal">Open source</h2><ul class="index reveal"><li><a href="https://github.com/MobilityDB/PyMEOS/pull/160">PyMEOS pull request</a><span>Open source, waiting for review, written with Claude Code’s help</span></li></ul></section>
+</main>
+<footer class="end">
+<nav class="sitemap" aria-label="Site map"><h2>Site Map</h2>
+<ul><li><a href="data-engineering.html">Data Engineering</a></li><li><a href="machine-learning.html">Machine Learning</a></li><li><a href="analytics.html">Analytics and BI</a></li><li><a href="final-year-project.html">Final Year Project</a></li><li><a href="skills.html">Skills and Tools</a></li><li><a href="certificates.html">Certificates</a></li><li><a href="about.html#experience">Experience</a></li><li><a href="about.html#contact">Contact</a></li></ul></nav>
+<div class="end-line">
+<p>Ali Moiez, Lahore, Pakistan. <a href="mailto:alimoiezasalamrajputt@gmail.com">alimoiezasalamrajputt@gmail.com</a></p>
+<p class="links"><a href="https://www.linkedin.com/in/ali-moiez-/">LinkedIn</a><a href="https://github.com/Alimoiez22">GitHub</a><a href="Ali_Moiez_Data_Engineer_CV.pdf">CV</a></p>
+</div>
+<p class="note">The design decisions in AIS Streaming Lakehouse and Vessel-Type Classification were drafted with Claude; I reviewed the first four of the streaming ones one by one and accepted the rest as a batch. The text on this site was drafted with Claude Code, an AI coding assistant, from the linked repositories and my LinkedIn profile. Tool logos are from Simple Icons (CC0) and Devicon (MIT); Power BI, Excel, Tableau, Fabric, Looker Studio, XGBoost, LightGBM, PostGIS and MobilityDB are shown as simple drawn marks, not their official logos.</p>
+</footer>
+<dialog id="viewer" aria-label="Picture viewer">
+<img src="" alt="">
+<p></p>
+<div><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button><button type="button" data-close>Close</button></div>
+</dialog>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
