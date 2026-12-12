@@ -236,3 +236,18 @@ dialog button:hover { background: var(--accent); color: #fff; }
 /* Fallback: if the intro animation does not run (paused tab, old browser), the script shows everything after 3.5 s. */
 .js .intro-done .name, .js .intro-done .intro .sitemap { animation: none; opacity: 1; transform: none; }
 .js .intro-done .signature path { animation: none; fill: var(--sky); stroke-width: .4; stroke-dashoffset: 0; }
+
+/* LinkedIn call to action and the final-year project dashboard gallery */
+.buttons a.primary { background: var(--accent); color: #fff; }
+.buttons a.primary:hover { background: #a366ff; }
+.contact-line { color: var(--muted); font-size: clamp(17px, 2vw, 20px); max-width: 56ch; margin: 0 auto 8px; }
+.contact-or { color: var(--faint); font-size: 14px; margin: 28px 0 6px; }
+.contact .buttons + .contact-or + .mail { display: inline-block; }
+.lead.center { margin: -16px auto 36px; text-align: center; }
+.dashboard { margin-top: 88px; }
+.gallery { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.gallery a { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+.gallery img { width: 100%; aspect-ratio: 16 / 7.5; object-fit: cover; object-position: top left; transition: transform .5s ease; }
+.gallery a:hover img { transform: scale(1.02); }
+.gallery p { color: var(--faint); font-size: 14px; margin: 10px 2px 0; }
+@media (max-width: 760px) { .gallery { grid-template-columns: 1fr; } }
