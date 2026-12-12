@@ -152,7 +152,7 @@ const logo = (k) => k ? `<img class="logo" src="assets/logos/${k}.jpg" width="56
 page({
   file: 'about.html', here: 'about.html',
   title: 'About Ali Moiez',
-  desc: 'What Ali Moiez does, where he has worked and studied, and how to get in touch.',
+  desc: 'What I do, where I have worked and studied, and how to get in touch.',
   body: `<section class="page-head">
 <img class="portrait big" src="assets/logos/photo.jpg" width="200" height="200" alt="Ali Moiez">
 <div>
