@@ -135,7 +135,7 @@ ${sitemap()}
 <img class="portrait" src="assets/logos/photo.jpg" width="200" height="200" alt="Ali Moiez" loading="lazy">
 <div>
 <h2>I build data pipelines and test that they are right.</h2>
-<p>I work on cloud pipelines and warehouses at NETSOL Technologies in Lahore. I am open to data engineering roles in Pakistan, abroad or remote.</p>
+<p>I trained in cloud data engineering at NETSOL Technologies in Lahore from September to December 2026. I am open to data engineering roles in Pakistan, abroad or remote.</p>
 <!-- PLACEHOLDER FOR ALI: one or two sentences on why data engineering, in your own words. -->
 <p class="buttons"><a class="primary" href="${LINKEDIN}">Connect with me on LinkedIn</a><a href="about.html">About me</a><a href="mailto:${MAIL}">Email me</a></p>
 </div>
@@ -157,7 +157,7 @@ page({
 <img class="portrait big" src="assets/logos/photo.jpg" width="200" height="200" alt="Ali Moiez">
 <div>
 <h1>About</h1>
-<p class="lead">I am a data engineer in Lahore. I work on cloud pipelines and warehouses at NETSOL Technologies, and I finished a BS in Computer Science at the Islamia University of Bahawalpur in 2026.</p>
+<p class="lead">I am a data engineer in Lahore. I trained in cloud data engineering at NETSOL Technologies from September to December 2026, and I finished a BS in Computer Science at the Islamia University of Bahawalpur in 2026.</p>
 <!-- PLACEHOLDER FOR ALI: a short paragraph about you in your own words. -->
 <p class="buttons"><a href="${CV}">Download CV</a><a href="mailto:${MAIL}">Email me</a><a href="${LINKEDIN}">LinkedIn</a></p>
 </div>

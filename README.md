@@ -7,7 +7,7 @@ Source of <https://alimoiez22.github.io/>, hosted on GitHub Pages.
 - `src/signature.json`: the name on the home page as an SVG path, made from the Mrs Saint Delafield font (SIL Open Font License, `src/signature-font-OFL.txt`)
 - `style.css`, `DESIGN.md`: styles and the design plan
 - `assets/`: pictures, logos, tool logos and the script
-- `Ali_Moiez_Data_Engineer_CV.pdf`: CV
+- `Ali_Moiez_Data_Engineer_CV.pdf`: CV, printed from `src/cv.html`
 
 To change the site, edit `src/` and run `npm run build` (Node 18 or later, no packages needed). The built pages are plain HTML.
 

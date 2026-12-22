@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ali Moiez - Data Engineer CV</title>
+<!-- Source of Ali_Moiez_Data_Engineer_CV.pdf. Print to PDF at A4 with no headers or footers. -->
+<style>
+@page { size: A4; margin: 12mm 13mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 9.8pt/1.24 Calibri, Carlito, Arial, sans-serif; color: #111; font-variant-ligatures: none; }
+h1 { font-size: 20pt; line-height: 1.1; text-align: center; margin: 0; }
+.role { font-size: 11pt; font-weight: 700; text-align: center; margin: 1px 0; }
+.contact { font-size: 9pt; text-align: center; margin: 0; }
+a { color: inherit; text-decoration: none; }
+h2 { font-size: 10.5pt; letter-spacing: .04em; margin: 8px 0 4px; border-bottom: 1px solid #111; }
+p { margin: 0; }
+.row { display: flex; justify-content: space-between; gap: 12px; }
+.row b { font-size: 10pt; }
+.sub { font-style: italic; }
+ul { margin: 0 0 1px; padding-left: 17px; }
+</style>
+</head>
+<body>
+<h1>Ali Moiez</h1>
+<p class="role">Junior Data Engineer</p>
+<p class="contact">Lahore, Pakistan | +92 345 7636192 | <a href="mailto:alimoiezasalamrajputt@gmail.com">alimoiezasalamrajputt@gmail.com</a> | <a href="https://www.linkedin.com/in/ali-moiez-/">linkedin.com/in/ali-moiez-</a> | <a href="https://github.com/Alimoiez22">github.com/Alimoiez22</a> | <a href="https://alimoiez22.github.io/">alimoiez22.github.io</a></p>
+
+<h2>PROFESSIONAL SUMMARY</h2>
+<p>Computer Science graduate (2026), trained in cloud data engineering at NETSOL Technologies on Google Cloud Platform (Pub/Sub, Dataflow, BigQuery) and Microsoft Fabric. Builds Extract, Transform, Load (ETL/ELT) pipelines, star-schema warehouses and streaming jobs in Python, SQL, PySpark, Kafka and Airflow, verified with data-quality rules, automated tests and CI.</p>
+
+<h2>TECHNICAL SKILLS</h2>
+<p><b>Languages:</b> Python (pandas, NumPy), SQL (CTEs, window functions, ROLLUP, CUBE), T-SQL</p>
+<p><b>Data Engineering:</b> ETL/ELT, batch and streaming pipelines, data warehousing, star-schema modeling, data quality, Apache Spark (PySpark, Structured Streaming), Delta Lake, Apache Kafka, Apache Flink (Flink SQL), Apache Airflow</p>
+<p><b>Cloud:</b> Google Cloud Platform (BigQuery, Dataflow, Pub/Sub), Microsoft Fabric (OneLake, Data Factory)</p>
+<p><b>Databases and Tools:</b> PostgreSQL, PostGIS, MobilityDB, DuckDB, Parquet, Docker, Git, GitHub Actions, FastAPI, Linear</p>
+<p><b>BI and ML:</b> Power BI (DAX, Power Query), Tableau, scikit-learn, XGBoost, LightGBM, MLflow</p>
+
+<h2>PROFESSIONAL EXPERIENCE</h2>
+<div class="row"><b>Big Data Analytics Trainee</b><span>Sep 2026 - Dec 2026</span></div>
+<div class="row sub"><span>NETSOL Technologies (NAVTTC-sponsored program)</span><span>Lahore, Pakistan</span></div>
+<ul>
+<li>Selected for Cohort 2 of a competitive, fully funded cloud data engineering program.</li>
+<li>Built batch and streaming pipelines on Google Cloud Platform with Pub/Sub, Dataflow and BigQuery; orchestrated ingestion with Microsoft Fabric Data Factory.</li>
+<li>Designed end-to-end pipelines covering API ingestion, data cleansing, star-schema modeling and warehousing; transformed large datasets with PySpark into Delta Lake on OneLake in a 4-member team (GitHub, Linear).</li>
+</ul>
+<div class="row"><b>Business Analytics Intern</b><span>Jun 2025 - Aug 2025</span></div>
+<div class="row sub"><span>Kangaroo Ventures</span><span>Remote</span></div>
+<ul>
+<li>Collected, cleaned and helped analyze 50K+ rows of cross-departmental data with SQL and Excel; built 4 Power BI dashboards that reduced reporting time by 30%.</li>
+</ul>
+
+<h2>PROJECTS</h2>
+<div class="row"><b>Sentinel-AQ: Correctness-Verified Air-Quality Pipeline</b><span class="sub">Python, PostgreSQL, PostGIS, Airflow</span></div>
+<ul><li>Built an incremental Airflow-orchestrated pipeline on real OpenAQ PM2.5 data from Lahore that recovers from failures, checks every recovery against a golden rebuild, and is tested against 15 injected faults.</li></ul>
+<div class="row"><b>AIS Mobility Data Warehouse</b><span class="sub">PostgreSQL, PostGIS, MobilityDB, Docker</span></div>
+<ul>
+<li>Built a reproducible warehouse from 15.8M ship-tracking messages that reruns end to end with one command; data-quality rules found 38% exact duplicates and removed 42% of records.</li>
+<li>Modeled a star schema with two fact tables (positions, trips) and answered 8 analytical questions with ROLLUP, CUBE and spatial SQL; compared 3 storage designs on 9 queries, with 40 automated tests.</li>
+<li>Benchmarked indexing: a GiST index made a small-area query 12.6x faster than a full scan; location-ordered rows, 99x.</li>
+</ul>
+<div class="row"><b>AIS Streaming Lakehouse: Flink vs Spark Structured Streaming</b><span class="sub">Kafka, Flink SQL, PySpark, DuckDB, Parquet</span></div>
+<ul><li>Replayed a disordered stream of real ship positions through Kafka into Flink and Spark (72 runs), checking every output row against an exact DuckDB ground truth; measured late-data correctness, latency and duplicates after mid-run kills (none in 6 runs).</li></ul>
+<div class="row"><b>Lahore PM2.5 Forecasting with MLOps</b><span class="sub">LightGBM, MLflow, FastAPI</span></div>
+<ul><li>Built forecasts on Sentinel-AQ's verified data, scored against persistence baselines, with leakage tests, an MLflow model registry, a FastAPI service and drift monitoring (92 automated tests).</li></ul>
+<div class="row"><b>Retail Sales Forecasting and Inventory Health (Final-Year Project)</b><span class="sub">Python, XGBoost, MLflow, Power BI</span></div>
+<ul><li>Built validated ETL into a Power BI star schema and an XGBoost forecast (11.28% MAPE vs 17.42% baseline on synthetic data).</li></ul>
+<div class="row"><b>RoomSentinel: Hotel Cancellation Early-Warning (Team of 4, NETSOL)</b><span class="sub">Microsoft Fabric, Power BI</span></div>
+<ul><li>Owned requirements, KPIs and the Power BI semantic model; team stack: Data Factory, PySpark, Delta Lake.</li></ul>
+<div class="row"><b>Open Source: MobilityDB/PyMEOS</b><span class="sub">Python</span></div>
+<ul><li>Contributed a merged pull request (<a href="https://github.com/MobilityDB/PyMEOS/pull/160">#160</a>, Dec 2026) that defines to_dataframe for temporal geographic points.</li></ul>
+
+<h2>EDUCATION</h2>
+<div class="row"><b>BS Computer Science</b><span>Sep 2022 - Jun 2026</span></div>
+<div class="row sub"><span>Islamia University of Bahawalpur</span><span>Bahawalpur, Pakistan</span></div>
+
+<h2>CERTIFICATIONS</h2>
+<p>Google Business Intelligence Certificate (Coursera) | Business Analysis Foundations (IIBA) | Power BI PL-300 (in preparation)</p>
+<p style="margin-top:3px"><b>Languages:</b> English (professional), Urdu (native)</p>
+</body>
+</html>
