@@ -72,7 +72,7 @@ export const earlier = [
 
 export const more = [
   ['Cyclistic bike-share capstone', 'BigQuery and Tableau', 'https://public.tableau.com/app/profile/ali.moiez/viz/Cyclistic_Capstone_Professional_Project/Cyclistic'],
-  ['PyMEOS pull request', 'Open source, waiting for review, written with Claude Code’s help', 'https://github.com/MobilityDB/PyMEOS/pull/160'],
+  ['PyMEOS pull request', 'Open source, merged in December 2026, written with Claude Code’s help', 'https://github.com/MobilityDB/PyMEOS/pull/160'],
   ['Sales dashboard in Power BI', 'Built by following a tutorial', GH + 'power-bi-dashboard-'],
   ['Accenture job simulation', 'Excel and PowerPoint', GH + 'Accenture-Data-Analytics-and-Visualization-Virtual-Internship'],
   ['Tata job simulation', 'Power BI', GH + 'TATA-Data-Visualization-Internship'],
@@ -115,5 +115,5 @@ export const tools = {
   numpy: ['NumPy', 'numpy'], sklearn: ['scikit-learn', 'scikitlearn'], xgboost: ['XGBoost', 'xgboost'], lightgbm: ['LightGBM', 'lightgbm'],
   mlflow: ['MLflow', 'mlflow'], matplotlib: ['Matplotlib', 'matplotlib'], fastapi: ['FastAPI', 'fastapi'], pytest: ['pytest', 'pytest'],
   git: ['Git', 'git'], github: ['GitHub', 'github'], actions: ['GitHub Actions', 'githubactions'], jupyter: ['Jupyter', 'jupyter'],
-  vscode: ['VS Code', 'vscode'], claude: ['Claude Code', 'claude'],
+  claude: ['Claude Code', 'claude'],
 };

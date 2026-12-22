@@ -243,7 +243,7 @@ dialog button:hover { background: var(--accent); color: #fff; }
 .contact-line { color: var(--muted); font-size: clamp(17px, 2vw, 20px); max-width: 56ch; margin: 0 auto 8px; }
 .contact-or { color: var(--faint); font-size: 14px; margin: 28px 0 6px; }
 .contact .buttons + .contact-or + .mail { display: inline-block; }
-.lead.center { margin: -16px auto 36px; text-align: center; }
+.lead.center { margin: -16px auto 48px; text-align: center; }
 .dashboard { margin-top: 88px; }
 .gallery { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .gallery a { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
